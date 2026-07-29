@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { QuantityControl } from "@/components/QuantityControl";
 import { RemoveButton } from "@/components/RemoveButton";
 import { CheckoutButton } from "@/components/CheckoutButton";
+import { ProductImage } from "@/components/ProductImage";
 import Link from "next/link";
 
 export default async function CartPage() {
@@ -42,9 +43,9 @@ export default async function CartPage() {
                 key={item.id}
                 className="flex items-center gap-4 rounded-lg border p-4"
               >
-                <img
-                  src={item.product.imageUrl || "/placeholder.png"}
-                  alt={item.product.name}
+                <ProductImage
+                  productName={item.product.name}
+                  imageUrl={item.product.imageUrl}
                   className="h-20 w-20 rounded object-cover"
                 />
                 <div className="flex-1">

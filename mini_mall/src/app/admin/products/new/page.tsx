@@ -43,8 +43,9 @@ export default async function NewProductPage(props: {
         </div>
         <div>
           <label className="block text-sm font-medium">图片 URL</label>
-          <input name="imageUrl" defaultValue=""
+          <input name="imageUrl" defaultValue="" placeholder="留空则自动生成卡通图片"
             className="mt-1 block w-full rounded-lg border border-border bg-surface px-3 py-2 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20" />
+          <p className="mt-1 text-xs text-muted">填入 http/https 链接使用真实图片，留空则根据商品名自动生成卡通插图</p>
         </div>
         <div>
           <label className="block text-sm font-medium">分类</label>

@@ -80,7 +80,7 @@ async function main() {
         description: p.desc,
         price: p.price,
         stock: p.stock,
-        imageUrl: `https://picsum.photos/seed/${p.img}/400/400`,
+        imageUrl: "",
         categoryId: p.cat,
       },
     });

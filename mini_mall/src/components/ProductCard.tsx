@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AddToCartForm } from "@/components/AddToCartForm";
+import { ProductImage } from "@/components/ProductImage";
 
 interface ProductCardProps {
   product: {
@@ -29,9 +30,10 @@ export function ProductCard({ product }: ProductCardProps) {
     <div className="group animate-float-up overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
       <Link href={`/products/${product.id}`} className="relative block">
         <div className="aspect-square overflow-hidden bg-gradient-to-br from-surface to-gray-50">
-          <img
-            src={product.imageUrl || "/placeholder.png"}
-            alt={product.name}
+          <ProductImage
+            productName={product.name}
+            categoryName={product.category?.name}
+            imageUrl={product.imageUrl}
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
           />
           {/* 渐变遮罩 */}

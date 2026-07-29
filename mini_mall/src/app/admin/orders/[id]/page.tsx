@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { updateOrderStatus } from "@/lib/actions/admin";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ProductImage } from "@/components/ProductImage";
 
 const STATUS_LABELS: Record<string, string> = {
   PENDING: "待支付",
@@ -92,9 +93,9 @@ export default async function AdminOrderDetailPage(props: {
           <div className="mt-3 space-y-3">
             {order.items.map((item) => (
               <div key={item.id} className="flex items-center gap-3 text-sm">
-                <img
-                  src={item.product.imageUrl || "/placeholder.png"}
-                  alt={item.product.name}
+                <ProductImage
+                  productName={item.product.name}
+                  imageUrl={item.product.imageUrl}
                   className="h-10 w-10 rounded object-cover"
                 />
                 <Link

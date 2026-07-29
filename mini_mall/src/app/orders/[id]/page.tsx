@@ -2,6 +2,7 @@ import { requireAuth } from "@/lib/auth-utils";
 import { prisma } from "@/lib/prisma";
 import { redirect, notFound } from "next/navigation";
 import { PayButton } from "@/components/PayButton";
+import { ProductImage } from "@/components/ProductImage";
 import Link from "next/link";
 import { getLevelLabel } from "@/lib/membership";
 import { auth } from "@/auth";
@@ -76,9 +77,9 @@ export default async function OrderDetailPage(props: {
             key={item.id}
             className="flex items-center gap-4 rounded-lg border p-4"
           >
-            <img
-              src={item.product.imageUrl || "/placeholder.png"}
-              alt={item.product.name}
+            <ProductImage
+              productName={item.product.name}
+              imageUrl={item.product.imageUrl}
               className="h-16 w-16 rounded object-cover"
             />
             <div className="flex-1">

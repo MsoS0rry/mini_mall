@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { AddToCartForm } from "@/components/AddToCartForm";
+import { ProductImage } from "@/components/ProductImage";
 
 export default async function ProductDetailPage(props: {
   params: Promise<{ id: string }>;
@@ -20,9 +21,10 @@ export default async function ProductDetailPage(props: {
       {/* 商品图片 */}
       <div className="w-full md:w-1/2">
         <div className="aspect-square overflow-hidden rounded-lg bg-gray-100">
-          <img
-            src={product.imageUrl || "/placeholder.png"}
-            alt={product.name}
+          <ProductImage
+            productName={product.name}
+            categoryName={product.category?.name}
+            imageUrl={product.imageUrl}
             className="h-full w-full object-cover"
           />
         </div>
