@@ -10,9 +10,10 @@ export function CheckoutButton() {
     <button
       onClick={() => startTransition(() => createOrder())}
       disabled={isPending}
-      className="w-full rounded bg-blue-600 py-3 text-white hover:bg-blue-700 disabled:opacity-50"
+      className="w-full rounded-xl py-3.5 text-sm font-bold text-white transition-all hover:shadow-lg disabled:opacity-50"
+      style={{ background: "linear-gradient(135deg, #e17055, #f08a73)" }}
     >
-      {isPending ? "处理中..." : "结算"}
+      {isPending ? "处理中..." : "去结算"}
     </button>
   );
 }

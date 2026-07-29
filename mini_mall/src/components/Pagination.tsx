@@ -23,11 +23,11 @@ export function Pagination({
   };
 
   return (
-    <nav className="mt-8 flex items-center justify-center gap-2">
+    <nav className="mt-10 flex items-center justify-center gap-2">
       {currentPage > 1 && (
         <Link
           href={buildHref(currentPage - 1)}
-          className="rounded border px-3 py-1.5 text-sm hover:bg-gray-50"
+          className="rounded-lg border border-border px-4 py-2 text-sm text-gray-500 transition hover:border-brand hover:text-brand"
         >
           上一页
         </Link>
@@ -36,10 +36,10 @@ export function Pagination({
         <Link
           key={page}
           href={buildHref(page)}
-          className={`rounded border px-3 py-1.5 text-sm ${
+          className={`rounded-lg border px-4 py-2 text-sm font-medium transition ${
             page === currentPage
-              ? "bg-blue-600 text-white border-blue-600"
-              : "hover:bg-gray-50"
+              ? "border-brand bg-brand text-white"
+              : "border-border text-gray-500 hover:border-brand hover:text-brand"
           }`}
         >
           {page}
@@ -48,7 +48,7 @@ export function Pagination({
       {currentPage < totalPages && (
         <Link
           href={buildHref(currentPage + 1)}
-          className="rounded border px-3 py-1.5 text-sm hover:bg-gray-50"
+          className="rounded-lg border border-border px-4 py-2 text-sm text-gray-500 transition hover:border-brand hover:text-brand"
         >
           下一页
         </Link>

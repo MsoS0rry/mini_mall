@@ -21,68 +21,43 @@ export default async function NewProductPage(props: {
       <form action={createProduct} className="mt-6 max-w-lg space-y-4">
         <div>
           <label className="block text-sm font-medium">名称</label>
-          <input
-            name="name"
-            required
-            className="mt-1 block w-full rounded border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500"
-          />
+          <input name="name" required
+            className="mt-1 block w-full rounded-lg border border-border bg-surface px-3 py-2 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20" />
         </div>
         <div>
           <label className="block text-sm font-medium">描述</label>
-          <textarea
-            name="description"
-            rows={3}
-            className="mt-1 block w-full rounded border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500"
-          />
+          <textarea name="description" rows={3}
+            className="mt-1 block w-full rounded-lg border border-border bg-surface px-3 py-2 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20" />
         </div>
         <div className="flex gap-4">
           <div className="flex-1">
             <label className="block text-sm font-medium">价格 (¥)</label>
-            <input
-              name="price"
-              type="number"
-              step="0.01"
-              required
-              className="mt-1 block w-full rounded border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500"
-            />
+            <input name="price" type="number" step="0.01" required
+              className="mt-1 block w-full rounded-lg border border-border bg-surface px-3 py-2 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20" />
           </div>
           <div className="flex-1">
             <label className="block text-sm font-medium">库存</label>
-            <input
-              name="stock"
-              type="number"
-              defaultValue={0}
-              className="mt-1 block w-full rounded border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500"
-            />
+            <input name="stock" type="number" defaultValue={0}
+              className="mt-1 block w-full rounded-lg border border-border bg-surface px-3 py-2 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20" />
           </div>
         </div>
         <div>
           <label className="block text-sm font-medium">图片 URL</label>
-          <input
-            name="imageUrl"
-            defaultValue=""
-            className="mt-1 block w-full rounded border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500"
-          />
+          <input name="imageUrl" defaultValue=""
+            className="mt-1 block w-full rounded-lg border border-border bg-surface px-3 py-2 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20" />
         </div>
         <div>
           <label className="block text-sm font-medium">分类</label>
-          <select
-            name="categoryId"
-            required
-            className="mt-1 block w-full rounded border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500"
-          >
+          <select name="categoryId" required
+            className="mt-1 block w-full rounded-lg border border-border bg-surface px-3 py-2 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20">
             <option value="">选择分类</option>
             {categories.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
+              <option key={c.id} value={c.id}>{c.name}</option>
             ))}
           </select>
         </div>
-        <button
-          type="submit"
-          className="rounded bg-blue-600 px-6 py-2 text-white hover:bg-blue-700"
-        >
+        <button type="submit"
+          className="rounded-lg bg-brand px-6 py-2 text-sm font-semibold text-white transition hover:bg-brand-dark hover:shadow-md">
           创建
         </button>
       </form>

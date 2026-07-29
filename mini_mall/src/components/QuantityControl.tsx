@@ -24,15 +24,15 @@ export function QuantityControl({
       <button
         onClick={() => update(quantity - 1)}
         disabled={isPending || quantity <= 1}
-        className="rounded border px-2 text-sm hover:bg-gray-50 disabled:opacity-30"
+        className="h-8 w-8 rounded-lg border border-border text-sm text-gray-500 transition hover:border-brand hover:text-brand disabled:opacity-30"
       >
         −
       </button>
-      <span className="w-8 text-center text-sm">{quantity}</span>
+      <span className="w-8 text-center text-sm font-semibold">{quantity}</span>
       <button
         onClick={() => update(quantity + 1)}
         disabled={isPending || quantity >= max}
-        className="rounded border px-2 text-sm hover:bg-gray-50 disabled:opacity-30"
+        className="h-8 w-8 rounded-lg border border-border text-sm text-gray-500 transition hover:border-brand hover:text-brand disabled:opacity-30"
       >
         +
       </button>

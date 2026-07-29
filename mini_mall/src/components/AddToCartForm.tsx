@@ -1,51 +1,61 @@
 "use client";
 
-import { useTransition } from "react";
-import { useRouter } from "next/navigation";
+import { useState, useCallback } from "react";
 import { addToCart } from "@/lib/actions/cart";
 
 export function AddToCartForm({
   productId,
   max,
-  compact,
 }: {
   productId: string;
   max: number;
-  compact?: boolean;
 }) {
-  const [isPending, startTransition] = useTransition();
-  const router = useRouter();
+  const [quantity, setQuantity] = useState(1);
+  const [pending, setPending] = useState(false);
+  const [added, setAdded] = useState(false);
 
-  const handleAdd = () => {
-    startTransition(async () => {
-      try {
-        await addToCart(productId, 1);
-        router.push("/cart");
-      } catch {
-        router.push("/auth/login");
-      }
-    });
-  };
-
-  if (compact) {
-    return (
-      <button
-        onClick={handleAdd}
-        disabled={isPending}
-        className="mt-2 w-full rounded bg-blue-600 px-4 py-1.5 text-sm text-white hover:bg-blue-700 disabled:opacity-50"
-      >
-        {isPending ? "添加中..." : "加入购物车"}
-      </button>
-    );
-  }
+  const handleAdd = useCallback(async () => {
+    if (pending || added) return;
+    setPending(true);
+    try {
+      await addToCart(productId, quantity);
+      setAdded(true);
+      setTimeout(() => {
+        setAdded(false);
+        setQuantity(1);
+      }, 2500);
+    } catch {
+      window.location.href = "/auth/login";
+    } finally {
+      setPending(false);
+    }
+  }, [productId, quantity, pending, added]);
 
   return (
-    <button
-      onClick={handleAdd}
-      disabled={isPending || max === 0}
-      className="rounded bg-blue-600 px-8 py-2 text-white hover:bg-blue-700 disabled:opacity-50"
-    >
-      {isPending ? "添加中..." : "加入购物车"}
-    </button>
+    <div className="flex items-center gap-1.5">
+      <button
+        onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+        disabled={pending || quantity <= 1}
+        className="h-8 w-8 rounded-lg border border-border text-sm text-gray-500 transition hover:border-brand hover:text-brand disabled:opacity-30"
+      >
+        −
+      </button>
+      <span className="w-7 text-center text-sm font-semibold text-gray-700">{quantity}</span>
+      <button
+        onClick={() => setQuantity((q) => Math.min(max, q + 1))}
+        disabled={pending || quantity >= max}
+        className="h-8 w-8 rounded-lg border border-border text-sm text-gray-500 transition hover:border-brand hover:text-brand disabled:opacity-30"
+      >
+        +
+      </button>
+      <button
+        onClick={handleAdd}
+        disabled={pending || added || max === 0}
+        className="flex-1 rounded-lg py-1.5 text-xs font-semibold text-white transition-all disabled:opacity-50"
+        style={{ background: added ? "#00b894" : "linear-gradient(135deg, #e17055, #f08a73)" }}
+      >
+        {pending ? "..." : added ? "已添加 ✓" : "加入购物车"}
+      </button>
+    </div>
   );
 }

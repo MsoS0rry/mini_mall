@@ -31,7 +31,7 @@ export default async function AdminCategoriesPage(props: {
         />
         <button
           type="submit"
-          className="rounded bg-blue-600 px-6 py-2 text-white hover:bg-blue-700"
+          className="rounded-lg px-6 py-2 text-sm font-semibold text-white transition hover:shadow-md" style={{ background: "linear-gradient(135deg, #e17055, #f08a73)" }}
         >
           新增
         </button>

@@ -79,7 +79,7 @@ export default async function AdminOrderDetailPage(props: {
             </select>
             <button
               type="submit"
-              className="rounded bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700"
+              className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-dark hover:shadow-md"
             >
               更新状态
             </button>

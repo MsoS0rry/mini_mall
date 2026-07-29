@@ -10,7 +10,8 @@ export function PayButton({ orderId }: { orderId: string }) {
     <button
       onClick={() => startTransition(() => payOrder(orderId))}
       disabled={isPending}
-      className="rounded bg-green-600 px-6 py-2 text-white hover:bg-green-700 disabled:opacity-50"
+      className="rounded-xl px-6 py-2.5 text-sm font-bold text-white transition-all hover:shadow-lg disabled:opacity-50"
+      style={{ background: "linear-gradient(135deg, #00b894, #00cec9)" }}
     >
       {isPending ? "处理中..." : "确认支付"}
     </button>

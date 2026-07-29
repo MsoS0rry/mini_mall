@@ -1,5 +1,12 @@
 import Link from "next/link";
 
+const CATEGORY_ICONS: Record<string, string> = {
+  "服装": "👗",
+  "数码": "💻",
+  "食品": "🍜",
+  "家居": "🏠",
+};
+
 interface CategorySidebarProps {
   categories: { id: string; name: string }[];
   activeCategoryId: string;
@@ -11,35 +18,39 @@ export function CategorySidebar({
 }: CategorySidebarProps) {
   return (
     <aside className="w-44 shrink-0">
-      <h2 className="mb-3 text-sm font-medium text-gray-900">商品分类</h2>
-      <ul className="space-y-1">
-        <li>
-          <Link
-            href="/"
-            className={`block rounded px-3 py-1.5 text-sm ${
-              !activeCategoryId
-                ? "bg-blue-50 font-medium text-blue-700"
-                : "text-gray-600 hover:bg-gray-50"
-            }`}
-          >
-            全部分类
-          </Link>
-        </li>
-        {categories.map((cat) => (
-          <li key={cat.id}>
+      <div className="rounded-2xl border border-border bg-white p-4 shadow-sm">
+        <h2 className="mb-3 text-sm font-bold text-gray-800">📂 商品分类</h2>
+        <ul className="space-y-0.5">
+          <li>
             <Link
-              href={`/?category=${cat.id}`}
-              className={`block rounded px-3 py-1.5 text-sm ${
-                activeCategoryId === cat.id
-                  ? "bg-blue-50 font-medium text-blue-700"
-                  : "text-gray-600 hover:bg-gray-50"
+              href="/"
+              className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition ${
+                !activeCategoryId
+                  ? "bg-brand/10 text-brand"
+                  : "text-gray-500 hover:bg-surface hover:text-brand"
               }`}
             >
-              {cat.name}
+              <span className="text-base">🛍️</span>
+              <span>全部分类</span>
             </Link>
           </li>
-        ))}
-      </ul>
+          {categories.map((cat) => (
+            <li key={cat.id}>
+              <Link
+                href={`/?category=${cat.id}`}
+                className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition ${
+                  activeCategoryId === cat.id
+                    ? "bg-brand/10 text-brand"
+                    : "text-gray-500 hover:bg-surface hover:text-brand"
+                }`}
+              >
+                <span className="text-base">{CATEGORY_ICONS[cat.name] || "📦"}</span>
+                <span>{cat.name}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </aside>
   );
 }

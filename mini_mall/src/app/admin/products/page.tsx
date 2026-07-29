@@ -14,7 +14,7 @@ export default async function AdminProductsPage() {
         <h1 className="text-2xl font-bold">商品管理</h1>
         <Link
           href="/admin/products/new"
-          className="rounded bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700"
+          className="rounded-lg px-4 py-2 text-sm font-semibold text-white transition hover:shadow-md" style={{ background: "linear-gradient(135deg, #e17055, #f08a73)" }}
         >
           新增商品
         </Link>
